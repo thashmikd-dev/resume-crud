@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Profiles - CRUD Example 78eac47</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    form {
+      margin-bottom: 20px;
+    }
+    input {
+      margin: 5px;
+      padding: 5px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #f2f2f2;
+    }
+    button {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Resume Database (CRUD)</h2>
+
+  <form id="profileForm">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="number" id="age" placeholder="Age" required>
+    <button type="submit">Add Profile</button>
+  </form>
+
+  <table id="profilesTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById("profileForm");
+    const tableBody = document.getElementById("profilesTable").querySelector("tbody");
+    let editRow = null;
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const age = parseInt(document.getElementById("age").value);
+
+      if (!name || !email || !age || age <= 0) {
+        alert("Please enter valid details.");
+        return;
+      }
+
+      if (editRow) {
+        // Update existing row
+        editRow.cells[0].innerText = name;
+        editRow.cells[1].innerText = email;
+        editRow.cells[2].innerText = age;
+        editRow = null;
+      } else {
+        // Create new row
+        const row = tableBody.insertRow();
+        row.insertCell(0).innerText = name;
+        row.insertCell(1).innerText = email;
+        row.insertCell(2).innerText = age;
+        row.insertCell(3).innerHTML = `
+          <button onclick="editProfile(this)">Edit</button>
+          <button onclick="deleteProfile(this)">Delete</button>
+        `;
+      }
+
+      form.reset();
+    });
+
+    function deleteProfile(btn) {
+      const row = btn.parentNode.parentNode;
+      row.remove();
+    }
+
+    function editProfile(btn) {
+      editRow = btn.parentNode.parentNode;
+      document.getElementById("name").value = editRow.cells[0].innerText;
+      document.getElementById("email").value = editRow.cells[1].innerText;
+      document.getElementById("age").value = editRow.cells[2].innerText;
+    }
+  </script>
+</body>
+</html>
